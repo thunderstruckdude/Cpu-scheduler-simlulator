@@ -1,0 +1,8 @@
+# CPU Scheduler Simulator - No external dependencies required
+# Python 3.x with Tkinter (included in standard Python installation)
+
+# Note: If Tkinter is not installed, install it with:
+# Ubuntu/Debian: sudo apt-get install python3-tk
+# Fedora: sudo dnf install python3-tkinter
+# macOS: Tkinter should be included with Python
+# Windows: Tkinter should be included with Python

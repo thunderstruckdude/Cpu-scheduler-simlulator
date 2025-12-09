@@ -1,52 +1,103 @@
 # CPU Scheduler Simulator
 
-A desktop application that simulates different CPU scheduling algorithms with real-time visualization.
+Modern desktop app for simulating and comparing CPU scheduling algorithms with real-time visualization.
 
-## What it does
+## Features
 
-Simulates three scheduling algorithms:
-- **FCFS** (First-Come, First-Served)
-- **Round Robin** with configurable time quantum
-- **Multi-Level Feedback Queue** (3 priority levels)
+### Scheduling Algorithms
+- **FCFS** (First-Come, First-Served) - Non-preemptive queue-based
+- **SJF** (Shortest Job First) - Non-preemptive, shortest burst time first
+- **SRTF** (Shortest Remaining Time First) - Preemptive version of SJF
+- **Round Robin** - Preemptive with configurable time quantum
+- **Priority Scheduling** - Non-preemptive, based on process priority
+- **MLFQ** (Multi-Level Feedback Queue) - 3 priority levels with automatic demotion
 
-Shows you how processes move through queues and displays a Gantt chart of execution.
+### UI Features
+- **Modern Dark/Light Theme** - Toggle between themes from View menu
+- **Interactive Gantt Chart** - Zoom with mouse wheel, hover for details
+- **Real-time Animation** - Watch simulation progress step by step
+- **Process Management** - Add, delete, and manage processes easily
+- **Algorithm Comparison** - Compare all algorithms with one click
+- **Import/Export** - Save and load process sets and results
+
+### Sample Process Sets
+Multiple pre-configured process sets for testing:
+- Basic scenarios
+- Staggered arrivals
+- Priority testing
+- Long jobs
+- Many short jobs
 
 ## Requirements
 
 - Python 3.x
-- Tkinter (usually comes with Python)
+- Tkinter (included with Python)
 
-## Running it
+## Quick Start
 
 ```bash
+# Test that everything works
+python3 test_system.py
+
+# Run the modern UI (recommended)
+python3 gui.py
+
+# Or run the original simple UI
 python3 cpu_scheduler.py
+
+# Or use the auto-launcher
+python3 run.py
 ```
 
 ## Usage
 
-1. Pick a scheduling algorithm from the dropdown
-2. Add processes with their burst and arrival times
-   - Or click "Load Sample Set" for quick testing
-3. Set the time quantum if you're using RR or MLFQ
-4. Either:
-   - "Run Full Simulation" to see the complete result
-   - "Step Simulation" to go through it one time unit at a time
+### Adding Processes
+1. Enter burst time, arrival time, and priority
+2. Click "➕ Add" to add the process
+3. Or select a sample set and click "Load"
 
-The GUI shows:
-- Process table with all the timing metrics
-- Current state of ready queues
-- Gantt chart timeline
-- Statistics (avg waiting time, turnaround time, context switches)
+### Running Simulations
+- **▶ Run Full** - Complete simulation instantly
+- **⏯ Animate** - Animated step-by-step execution
+- **⏭ Step** - Manual step-through (advance one time unit)
+- **📊 Compare All** - Run all algorithms and compare results
 
-## MLFQ behavior
+### Viewing Results
+- Process table shows all metrics (waiting time, turnaround time, etc.)
+- Gantt chart visualizes execution timeline
+- Statistics panel shows performance metrics
+- Ready queue display shows current queue state
+
+### Import/Export
+- **File → Import Processes** - Load process sets from JSON
+- **File → Export Processes** - Save current processes to JSON
+- **File → Export Results** - Save simulation results to CSV
+- **File → Export Timeline** - Save execution timeline to JSON
+
+### Theme
+- **View → Toggle Theme** - Switch between dark and light modes
+
+## MLFQ Behavior
 
 The Multi-Level Feedback Queue uses 3 levels:
-- Q1: Highest priority, RR with small quantum
-- Q2: Medium priority, RR with larger quantum  
-- Q3: Lowest priority, FCFS
+- **Q1**: Highest priority, Round Robin with small quantum (e.g., 2)
+- **Q2**: Medium priority, Round Robin with larger quantum (e.g., 4)
+- **Q3**: Lowest priority, FCFS
 
-Processes start in Q1 and get demoted if they use their full quantum.
+Processes start in Q1 and get demoted to lower queues if they use their full time quantum.
 
-## Notes
+## Project Structure
 
-The simulation uses discrete time steps. Each time unit represents one CPU cycle.
+- `gui.py` - Modern UI with all features
+- `cpu_scheduler.py` - Original simple UI and core scheduling logic
+- `schedulers.py` - Additional scheduling algorithms (Priority, SJF, SRTF)
+- `theme.py` - Modern theme and styling system
+- `utils.py` - Import/export utilities and comparison engine
+
+## Tips
+
+- Hover over Gantt chart segments to see process details
+- Use mouse wheel to zoom in/out on the timeline
+- Adjust animation speed with the "Speed (ms)" field
+- Compare algorithms to find the best one for your process set
+- Export comparison results to analyze performance differences

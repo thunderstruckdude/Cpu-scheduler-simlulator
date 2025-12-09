@@ -1,6 +1,24 @@
 # CPU Scheduler Simulator
 
-Modern desktop app for simulating and comparing CPU scheduling algorithms with real-time visualization.
+A comprehensive desktop application demonstrating practical applications of data structures and algorithms in operating systems. This project simulates CPU scheduling mechanisms with real-time visualization, showcasing the implementation of fundamental computer science concepts including queues, priority queues, and time-slicing algorithms at the system level.
+
+## Project Overview
+
+This simulator demonstrates real-world applications of data structures in operating system design, specifically focusing on CPU scheduling—a critical component of process management. The implementation showcases advanced understanding of:
+
+- **Queue data structures** (deque) for ready queue management
+- **Priority-based scheduling** using heap-like structures
+- **Multi-level feedback mechanisms** for dynamic process prioritization
+- **Time complexity optimization** in scheduling decisions
+- **System-level algorithmic thinking** for resource allocation
+
+### Technical Highlights
+
+- Low-level process state management
+- Context switching simulation
+- Discrete event simulation engine
+- Real-time performance metrics calculation
+- Efficient timeline data structure for execution tracking
 
 ## Features
 
@@ -86,13 +104,62 @@ The Multi-Level Feedback Queue uses 3 levels:
 
 Processes start in Q1 and get demoted to lower queues if they use their full time quantum.
 
+## Data Structures & Algorithms Implementation
+
+### Core Data Structures
+- **Deque (Double-ended Queue)**: Efficient O(1) operations for ready queue management
+- **Priority Queue**: Custom implementation for priority-based scheduling
+- **Process Control Block (PCB)**: Comprehensive process state management
+- **Timeline Array**: Optimized execution history tracking
+
+### Algorithm Implementations
+Each scheduler demonstrates specific algorithmic concepts:
+- **FCFS**: Simple queue operations (FIFO)
+- **SJF/SRTF**: Greedy algorithms with sorting optimization
+- **Round Robin**: Circular queue with time-slicing
+- **Priority**: Heap-based priority queue operations
+- **MLFQ**: Multi-level queue with dynamic priority adjustment
+
+### Performance Characteristics
+- **Time Complexity**: O(n log n) for most scheduling decisions
+- **Space Complexity**: O(n) for process storage and queue management
+- **Context Switch Overhead**: Accurately simulated and tracked
+
 ## Project Structure
 
 - `gui.py` - Modern UI with all features
-- `cpu_scheduler.py` - Original simple UI and core scheduling logic
-- `schedulers.py` - Additional scheduling algorithms (Priority, SJF, SRTF)
-- `theme.py` - Modern theme and styling system
-- `utils.py` - Import/export utilities and comparison engine
+- `cpu_scheduler.py` - Core scheduling logic and base algorithms
+- `schedulers.py` - Advanced scheduling algorithms (Priority, SJF, SRTF)
+- `theme.py` - Professional UI theme system
+- `utils.py` - Data management and algorithm comparison engine
+
+## Educational Value
+
+This project serves as a practical demonstration of:
+
+1. **Operating Systems Concepts**
+   - Process scheduling mechanisms
+   - Context switching overhead
+   - CPU utilization optimization
+   - Response time vs. throughput tradeoffs
+
+2. **Data Structures in Practice**
+   - Queue operations in system software
+   - Priority queue applications
+   - Dynamic data structure management
+   - Efficient state tracking
+
+3. **Algorithm Analysis**
+   - Comparative algorithm performance
+   - Time/space complexity considerations
+   - Real-world algorithm selection criteria
+   - Performance metric evaluation
+
+4. **System-Level Programming**
+   - Discrete event simulation
+   - Resource management
+   - State machine implementation
+   - Low-level optimization techniques
 
 ## Tips
 
@@ -101,3 +168,13 @@ Processes start in Q1 and get demoted to lower queues if they use their full tim
 - Adjust animation speed with the "Speed (ms)" field
 - Compare algorithms to find the best one for your process set
 - Export comparison results to analyze performance differences
+
+## Technical Skills Demonstrated
+
+- Advanced Python programming with OOP principles
+- GUI development using Tkinter
+- Algorithm design and optimization
+- Data structure implementation and analysis
+- System-level thinking and design patterns
+- Performance profiling and comparison
+- Clean code architecture and documentation

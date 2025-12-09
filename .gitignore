@@ -144,3 +144,9 @@ dmypy.json
 *.tmp
 temp/
 tmp/
+
+# Exclude detailed documentation files
+CHANGELOG.md
+FEATURES.md
+PROJECT_SUMMARY.md
+VISUAL_GUIDE.md
